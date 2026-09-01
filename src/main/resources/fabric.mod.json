@@ -1,0 +1,51 @@
+{
+	"schemaVersion": 1,
+	"id": "animations-api",
+	"version": "${version}",
+	"name": "Animations-API",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/animations-api/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			{
+				"value": "net.animationsapi.AnimationsAPI",
+				"adapter": "kotlin"
+			}
+		],
+		"client": [
+			{
+				"value": "net.animationsapi.client.AnimationsAPIClient",
+				"adapter": "kotlin"
+			}
+		],
+		"fabric-datagen": [
+			{
+				"value": "net.animationsapi.client.AnimationsAPIDataGenerator",
+				"adapter": "kotlin"
+			}
+		]
+	},
+	"mixins": [
+		"animations-api.mixins.json",
+		{
+			"config": "animations-api.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.1.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"fabric-language-kotlin": "*"
+	}
+}
