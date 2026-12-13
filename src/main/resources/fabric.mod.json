@@ -18,13 +18,13 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"net.animationsapi.AnimationsAPI"
+			"net.entropyentertainment.AnimationsApi"
 		],
 		"client": [
-			"net.animationsapi.client.AnimationsAPIClient"
+			"net.entropyentertainment.client.AnimationsApiClient"
 		],
 		"fabric-datagen": [
-			"net.animationsapi.client.AnimationsAPIDataGenerator"
+			"net.entropyentertainment.client.AnimationsApiDataGenerator"
 		]
 	},
 	"mixins": [
@@ -40,6 +40,6 @@
 		"java": ">=25",
 		"fabric-api": ">=0.161.1",
 		"geckolib": ">=5.5.8",
-		"playeranim": ">=1.3.0"
+		"player_animation_library": ">=1.3.0"
 	}
 }

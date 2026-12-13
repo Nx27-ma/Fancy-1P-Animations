@@ -1,4 +1,4 @@
-package net.animationsapi.client.mixin;
+package net.entropyentertainment.client.mixin;
 
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;

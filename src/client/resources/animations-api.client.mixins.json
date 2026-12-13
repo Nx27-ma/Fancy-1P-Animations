@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "net.animationsapi.client.mixin",
+	"package": "net.entropyentertainment.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"ExampleClientMixin"
