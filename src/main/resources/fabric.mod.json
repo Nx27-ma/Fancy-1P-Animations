@@ -3,35 +3,28 @@
 	"id": "animations-api",
 	"version": "${version}",
 	"name": "Animations-API",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "This mod adds custom player animations to the tools in hypixel skylbock",
 	"authors": [
-		"Me!"
+		"Entropire",
+		"Nxbi"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://entropyentertainment.net/",
+		"sources": "https://github.com/Nx27-ma/Fancy-1P-Animations",
+		"issues": "https://github.com/Nx27-ma/Fancy-1P-Animations/issues"
 	},
-	"license": "CC0-1.0",
+	"license": "GPL-3.0-only",
 	"icon": "assets/animations-api/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			{
-				"value": "net.animationsapi.AnimationsAPI",
-				"adapter": "kotlin"
-			}
+			"net.animationsapi.AnimationsAPI"
 		],
 		"client": [
-			{
-				"value": "net.animationsapi.client.AnimationsAPIClient",
-				"adapter": "kotlin"
-			}
+			"net.animationsapi.client.AnimationsAPIClient"
 		],
 		"fabric-datagen": [
-			{
-				"value": "net.animationsapi.client.AnimationsAPIDataGenerator",
-				"adapter": "kotlin"
-			}
+			"net.animationsapi.client.AnimationsAPIDataGenerator"
 		]
 	},
 	"mixins": [
@@ -43,9 +36,10 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.1.2",
+		"minecraft": "~26.2",
 		"java": ">=25",
-		"fabric-api": "*",
-		"fabric-language-kotlin": "*"
+		"fabric-api": ">=0.161.1",
+		"geckolib": ">=5.5.8",
+		"playeranim": ">=1.3.0"
 	}
 }

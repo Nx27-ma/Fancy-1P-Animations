@@ -1,12 +1,10 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     id("net.fabricmc.fabric-loom")
     `maven-publish`
-    id("org.jetbrains.kotlin.jvm") version "2.4.10"
 }
 
 repositories {
+    mavenCentral()
     exclusiveContent {
         forRepository {
             maven {
@@ -14,7 +12,22 @@ repositories {
                 url = uri("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/")
             }
         }
-        filter { includeGroupAndSubgroups("com.geckolib") }
+        filter {
+            includeGroupAndSubgroups("com.geckolib")
+        }
+    }
+
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "RedlanceMinecraft"
+                url = uri("https://repo.redlance.org/public")
+            }
+        }
+        filter {
+            includeGroupAndSubgroups("com.zigythebird.playeranim")
+            includeGroupAndSubgroups("org.redlance")
+        }
     }
 }
 
@@ -32,22 +45,20 @@ loom {
 fabricApi {
     configureDataGeneration {
         client = true
+        modId = "animations-api"
     }
 }
 
 dependencies {
-    // To change the versions see the gradle.properties file
     minecraft("com.mojang:minecraft:${providers.gradleProperty("minecraft_version").get()}")
     implementation("net.fabricmc:fabric-loader:${providers.gradleProperty("loader_version").get()}")
-    implementation(
-        "com.geckolib:geckolib-fabric-${
-            providers.gradleProperty("minecraft_version").get()
-        }:${providers.gradleProperty("geckolibVersion").get()}"
-    )
-
-    // Fabric API. This is technically optional, but you probably want it anyway.
     implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
-    implementation("net.fabricmc:fabric-language-kotlin:${providers.gradleProperty("fabric_kotlin_version").get()}")
+    implementation("com.geckolib:geckolib-fabric-${providers.gradleProperty("minecraft_version").get()}:${providers.gradleProperty("geckolib_version").get()}")
+    implementation("com.zigythebird.playeranim:PlayerAnimationLib:${providers.gradleProperty("pal_version").get()}") {
+    capabilities {
+        requireCapability("com.zigythebird.playeranim:PlayerAnimationLib-${providers.gradleProperty("minecraft_version").get()}-fabric")
+    }
+}
 }
 
 tasks.processResources {
@@ -63,16 +74,7 @@ tasks.withType<JavaCompile>().configureEach {
     options.release = 25
 }
 
-kotlin {
-    compilerOptions {
-        jvmTarget = JvmTarget.JVM_25
-    }
-}
-
 java {
-    // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-    // if it is present.
-    // If you remove this line, sources will not be generated.
     withSourcesJar()
 
     sourceCompatibility = JavaVersion.VERSION_25
@@ -86,9 +88,11 @@ tasks.jar {
     from("LICENSE") {
         rename { "${it}_$projectName" }
     }
-}
 
-// configure the maven publication
+    manifest {
+        attributes("Bundle-License" to "GPL-3.0-only")
+    }
+}
 publishing {
     publications {
         register<MavenPublication>("mavenJava") {
@@ -96,11 +100,7 @@ publishing {
         }
     }
 
-    // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
     repositories {
-        // Add repositories to publish to here.
-        // Notice: This block does NOT have the same function as the block in the top level.
-        // The repositories here will be used for publishing your artifact, not for
-        // retrieving dependencies.
+
     }
 }
